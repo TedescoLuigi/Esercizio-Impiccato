@@ -7,11 +7,11 @@
             // array parole possibili
             string[] animali = { "gatto", "cane", "elefante", "tigre", "leone" };
             string[] paesi = { "italia", "francia", "germania", "spagna", "brasile" };
-            string[] film = { "titanic", "avatar", "gladiatore", "inception", "rocky" };
+            string[] film = { "titanic", "avatar", "gladiatore", "rocky" };
             string[] sport = { "calcio", "tennis", "basket", "nuoto", "rugby" };
 
             //chiedo categoria utente
-            Console.WriteLine("Scegli il tema:");
+            Console.WriteLine("Scegli la categoria:");
             Console.WriteLine("1 = Animali");
             Console.WriteLine("2 = Paesi");
             Console.WriteLine("3 = Film");
@@ -19,21 +19,21 @@
 
             string[] elencoParole = new string[0];
 
-            int sceltaTema = Convert.ToInt32(Console.ReadLine());
+            int sceltaCat = Convert.ToInt32(Console.ReadLine());
 
-            if (sceltaTema == 1)
+            if (sceltaCat == 1)
             {
                 elencoParole = animali;
             }
-            else if (sceltaTema == 2)
+            else if (sceltaCat == 2)
             {
                 elencoParole = paesi;
             }
-            else if (sceltaTema == 3)
+            else if (sceltaCat == 3)
             {
                 elencoParole = film;
             }
-            else if (sceltaTema == 4)
+            else if (sceltaCat == 4)
             {
                 elencoParole = sport;
             }
@@ -51,10 +51,10 @@
 
             int massimoTentativi = 0;
 
-            // Leggo quello che scrive il giocatore
+            // imput quello che scrive il giocatore
             int sceltaDifficolta = Convert.ToInt32(Console.ReadLine());
 
-            // In base a quello che sceglie cambio i tentativi
+            // In base a quello che sceglie cambio i tentativi che c'ha
             if (sceltaDifficolta == 1)
             {
                 massimoTentativi = 10;
@@ -71,15 +71,15 @@
             {
                 // Se sbaglia 
                 Console.WriteLine("Scelta non valida");
-                massimoTentativi = 0;
+                massimoTentativi = 0;//finisce gioco 
             }
 
             //  indice array casuale per scegliere parola random
             Random generatoreCasuale = new Random();
-            string parolaSegretaScelta = elencoParole[generatoreCasuale.Next(elencoParole.Length)];
+            string parolaSegreta = elencoParole[generatoreCasuale.Next(elencoParole.Length)];
 
-            // Creo i trattini tipo _ _ _ _
-            string trattini = new string('_', parolaSegretaScelta.Length);
+            // Creo i trattini tipo -
+            string trattini = new string('-', parolaSegreta.Length);
 
             string lettereInserite = ""; // x lettere già usate
             int tentativiRimasti = massimoTentativi;
@@ -87,7 +87,7 @@
             bool vuoleUscire = false;
 
             // Ciclo 
-            while (tentativiRimasti > 0 && !parolaIndovinata && !vuoleUscire)
+            while (tentativiRimasti > 0 && parolaIndovinata == false && vuoleUscire == false)
             {
                 Console.WriteLine("Parola: " + trattini);
                 Console.WriteLine("Lettere inserite: " + lettereInserite);
@@ -97,25 +97,25 @@
                 Console.WriteLine("Premi 2 per uscire dal gioco");
                 Console.WriteLine();
 
-                string scelta = Console.ReadLine();
+                string scelta = Console.ReadLine();///imput scelta andare avanti o uscire
 
                 if (scelta == "2")
                 {
-                    vuoleUscire = true;
+                    vuoleUscire = true;//se il valore e true esce dal gioco
                 }
                 else if (scelta == "1")
                 {
                     Console.Write("Inserisci una lettera: ");
-                    string input = Console.ReadLine().ToLower();
+                    string lettera = Console.ReadLine().ToLower();//caratteri minuscioli
 
                     // Se scrive più di una lettera 
-                    if (input.Length != 1)
+                    if (lettera.Length != 1)
                     {
                         Console.WriteLine("Devi inserire solo una lettera!");
                     }
                     else
                     {
-                        char carattereInserito = input[0];
+                        char carattereInserito = lettera[0];
 
                         // Controllo se aveva già scritto quella lettera
                         if (lettereInserite.Contains(carattereInserito))
@@ -128,21 +128,21 @@
 
                             bool letteraTrovata = false;
 
-                            // conveto la parola in array così posso modificarla
-                            char[] arrayTemporaneo = trattini.ToCharArray();
+                            // conveto la parola in array così la poosso modificarla
+                            char[] array = trattini.ToCharArray();
 
-                            for (int i = 0; i < parolaSegretaScelta.Length; i++)
+                            for (int i = 0; i < parolaSegreta.Length; i++)
                             {
-                                if (parolaSegretaScelta[i] == carattereInserito)
+                                if (parolaSegreta[i] == carattereInserito)
                                 {
                                     // Se trovo la lettera la sostituisco ai trattini
-                                    arrayTemporaneo[i] = carattereInserito;
+                                    array[i] = carattereInserito;
                                     letteraTrovata = true;
                                 }
                             }
 
-                            // stringa agg
-                            trattini = new string(arrayTemporaneo);
+                            // stringa aggiornata
+                            trattini = new string(array);
 
                             //  perdo un tentativo
                             if (letteraTrovata == false)
@@ -151,7 +151,7 @@
                             }
 
                             // Se non ci sono più trattini allora ha vinto
-                            if (trattini == parolaSegretaScelta)
+                            if (trattini == parolaSegreta)
                             {
                                 parolaIndovinata = true;
                             }
@@ -163,27 +163,25 @@
                     Console.WriteLine("Scelta non valida");
                 }
 
-                Console.WriteLine();
+               
             }
 
             // Fine partita
             if (parolaIndovinata)
             {
-                Console.WriteLine("Grande! Hai indovinato la parola: " + parolaSegretaScelta);
+                Console.WriteLine("hai indovinato la parola: " + parolaSegreta);
 
                 int punteggioFinale = tentativiRimasti * 10;
 
-                Console.WriteLine("Il tuo punteggio è: " + punteggioFinale);
+                Console.WriteLine("il tuo punteggio è: " + punteggioFinale);
             }
-            else if (vuoleUscire)
+            else if (vuoleUscire==true)
             {
-                Console.WriteLine("Sei uscito dal gioco.");
-                Console.WriteLine("La parola era: " + parolaSegretaScelta);
+                Console.WriteLine("sei uscito dal gioco.");
             }
             else
             {
-                Console.WriteLine("Hai perso!");
-                Console.WriteLine("La parola era: " + parolaSegretaScelta);
+                Console.WriteLine("perso!");
             }
         }
     }
